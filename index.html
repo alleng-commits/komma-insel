@@ -1,0 +1,51 @@
+<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Die Komma-Insel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6f5ee;color:#113e43;font:18px/1.5 system-ui}main{max-width:850px;margin:auto;padding:20px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small{font-size:14px;font-weight:800;letter-spacing:1px}h1{font:900 clamp(32px,6vw,52px) Georgia;margin:4px 0}svg{display:block;width:100%;border-radius:24px 24px 0 0}article{background:#fffefa;padding:clamp(16px,4vw,36px);border-radius:0 0 24px 24px;box-shadow:0 9px 0 #c6e4da}nav{background:#103f46;color:white;padding:12px 5%;font-weight:bold;font-size:16px}b{color:#ffdc76;letter-spacing:5px}h2{margin:0;font-size:26px}p{margin:10px 0 18px}button,input{font:inherit;font-weight:700;border-radius:14px;padding:12px 18px;color:inherit;border:2px solid #a8d7ce;background:#eefaf5;cursor:pointer;margin:4px}button:hover,button:focus-visible{border-color:#076961;background:#d2f3e8}button:active{transform:translateY(2px)}.go,.go:hover{background:#ffcf56;border-color:#efb630;box-shadow:0 4px #cc902c}.light{background:transparent;font-size:15px;padding:9px}.sentence{font-size:clamp(21px,4vw,28px);font-weight:650;margin:20px 0;line-height:2}.gap{padding:0;width:32px;margin:2px;height:44px;vertical-align:middle;border-style:dashed;font-size:28px;line-height:1}.on{background:#ffdf82;border-style:solid}aside{margin-top:16px;padding:14px;background:#fff2ce;border-radius:12px}aside:empty{display:none}.yes{background:#dbf6e5}input{width:150px;letter-spacing:8px}footer{margin-top:22px;text-align:center;font-size:15px}mark{background:#ffe9a0} @media(max-width:500px){main{padding:10px}button{padding:10px}.gap{width:28px}nav{font-size:14px}}
+</style>
+<main><header><div><small>DEUTSCH · KLASSE 4</small><h1>Die Komma-Insel</h1></div><button class=light onclick="if(confirm('Von vorne beginnen?')){n=0;show()}">↻ Neustart</button></header>
+<svg viewBox="0 0 800 158" aria-hidden="true">
+<defs><pattern id="waves" width="72" height="32" patternUnits="userSpaceOnUse"><path d="M5 10q8 6 16 0t16 0" fill="none" stroke="#88e3db" stroke-width="3"/></pattern>
+<g id="land"><ellipse rx="72" ry="38" fill="#91ebd7"/><ellipse rx="63" ry="31" fill="#d79c50"/><ellipse cy="-5" rx="63" ry="30" fill="#ffe397"/><ellipse cy="-10" rx="50" ry="21" fill="#90cb68"/></g>
+<g id="tree"><path d="M0 0Q15-36 0-58" fill="none" stroke="#915630" stroke-width="9"/><path d="M0-55Q-29-83-39-45Q-22-56 0-55Q-31-54-20-24Q-10-47 0-55Q34-58 30-29Q20-46 0-55Q19-89 40-57Q22-64 0-55Q0-87-24-77Z" fill="#11674f"/></g></defs>
+<rect width="800" height="158" fill="#32b5bc"/><rect width="800" height="158" fill="url(#waves)"/>
+<path d="M93 105 Q190 130 290 73T490 105T700 75" stroke="#fff9cd" fill="none" stroke-width="5" stroke-dasharray="9 9"/>
+<use href="#land" x="100" y="106"/><use href="#tree" x="82" y="100"/><use href="#land" x="295" y="76"/><use href="#land" x="490" y="108"/><use href="#tree" x="520" y="100"/><use href="#land" x="697" y="85"/>
+<path fill="#516879" d="M245 78L272 27L308 18L343 78Z"/><path d="M274 78Q293 15 316 78" fill="#152f40"/>
+<path d="M453 100L458 42H481L487 100" fill="#fff"/><path fill="#dc5442" d="M456 61H483L485 77H455ZM447 43L470 24L492 43Z"/>
+<path d="M658 85V42H730V85" fill="#ac613e"/><path d="M648 46L694 12L740 46" fill="#663d34"/><path d="M678 85V54H710V85" fill="#322f34"/>
+<g id="dots"></g></svg>
+<nav id="bar"></nav><article id="game"></article><footer>Spielt zu zweit. Ein Kind liest vor, das andere tippt. Wechselt nach jedem Rätsel.</footer></main>
+<script>
+const rooms=['Palmenstrand','Flüsterhöhle','Leuchtturm','Bootshaus'],code='7352';
+const qs=[
+['Mila entdeckt ein Boot, aber das Tor ist zu.','aber','„aber“ verbindet zwei Aussagen, die einen Gegensatz bilden.'],
+['Ben holt Seil und Lampe.','und','„und“ verbindet die beiden Dinge, die Ben holt.'],
+['Wir suchen den Code, weil das Tor verschlossen ist.','weil','„weil“ leitet den Grund für die Suche ein.'],
+['Wir flüstern, ___ die Fledermäuse schlafen.','weil','Die schlafenden Fledermäuse sind der Grund.',['oder','weil','und'],'Welches Wort leitet einen Grund ein?'],
+['Nehmen wir den linken ___ den rechten Gang?','oder','„oder“ zeigt, dass ihr euch für einen Gang entscheiden könnt.',['weil','aber','oder'],'Welches Wort zeigt eine Wahl an?'],
+['Die Höhle ist dunkel, ___ unsere Lampe leuchtet hell.','aber','Dunkel und hell bilden einen Gegensatz.',['aber','weil','dass'],'Welches Wort betont den Gegensatz?'],
+['Ben öffnet|die Tür|und steigt hinauf.',0,'„und“ verbindet hier zwei Tätigkeiten von Ben. Dafür braucht ihr kein Komma.'],
+['Mila sieht|,|',0,''],
+['Wir hören|ein Klopfen|,|',0,''],
+['Wenn das Licht blinkt|laufen wir|zum Steg.',1,'Der Wenn-Satz steht vorne. Das Komma kommt nach „blinkt“.'],
+['Am Steg liegen|ein Seil|eine Karte|und ein Paddel.',2,'In der Aufzählung trennt das Komma Seil und Karte. Vor „und“ steht hier keins.'],
+['Wir wissen|dass das Boot|bereit ist|aber der Code fehlt.',5,'Vor „dass“ beginnt der Nebensatz. Vor „aber“ endet er. Hier braucht ihr zwei Kommas.']
+];
+qs[7]=['Mila sieht|dass oben|eine Lampe blinkt.',1,'Vor „dass“ beginnt ein Nebensatz. Dort steht das Komma.'];
+qs[8]=['Wir bleiben|im Turm|denn draußen stürmt es.',2,'„denn“ verbindet hier zwei Sätze und nennt einen Grund. Davor steht ein Komma.'];
+let n=0,mask=0;
+function show(){
+mask=0;let r=Math.floor(n/3),q=qs[n];
+dots.innerHTML=[100,295,490,697].map((x,i)=>'<g transform="translate('+x+' '+[117,91,117,99][i]+')"><circle r="20" stroke="white" stroke-width="3" fill="'+(i===r?'#ffcd52':'#113e43')+'"/><text y="7" text-anchor="middle" font-size="21" font-weight="bold" fill="'+(i===r?'#113e43':'white')+'">'+(i<r?'✓':i+1)+'</text></g>').join('');
+bar.innerHTML='<span>'+(rooms[r]||'Zahlenschloss')+' · '+(q?'Rätsel '+(n%3+1)+' von 3':'Finale')+'</span><span>Code <b>'+code.slice(0,r).padEnd(4,'–')+'</b></span>';
+if(!q){game.innerHTML='<h2>Das Boot wartet!</h2><p>Tippt die vier gesammelten Ziffern in der Reihenfolge der Inseln ein.</p><form onsubmit="unlock();return false"><input aria-label="Code" inputmode=numeric maxlength=4 autocomplete=off id=pin><button class=go>Tor öffnen</button></form><aside id=msg role=status></aside>';return}
+let task=['Tippt auf das Bindewort.','Welches Bindewort passt?','Wo fehlt ein Komma?','Knackt die letzten Kommarätsel!'][r];
+let body=r===0?q[0].split(' ').map(w=>'<button onclick="check(this.textContent)">'+w+'</button>').join(' '):r===1?'<div class=sentence>'+q[0]+'</div>'+q[3].map(w=>'<button onclick="check(this.textContent)">'+w+'</button>').join(''):'<div class=sentence>'+q[0].split('|').map((w,i)=> (i?'<button class=gap aria-label="Komma vor '+w.split(' ')[0]+'" aria-pressed=false onclick="toggleGap(this,'+(1<<(i-1))+')">·</button>':'')+w).join('')+'</div><button class=go onclick="check(mask)">Prüfen</button>';
+game.innerHTML=(n===0?'<p>Die Flut kommt! Euer Boot ist eingeschlossen. Löst an jeder Station drei Rätsel und sammelt die vier Ziffern für das Tor.</p>':'')+'<h2>'+task+'</h2><p>'+(r===0?'Welches Wort verbindet Wörter oder Satzteile?':r===1?q[4]:'Tippt auf die Punkte, um Kommas zu setzen oder zu entfernen. Auch kein Komma oder mehrere sind möglich.')+'</p><section>'+body+'</section><aside role=status id=msg></aside><div id=next></div>'
+}
+function toggleGap(el,k){mask^=k;el.classList.toggle('on');el.textContent=mask&k?',':'·';el.setAttribute('aria-pressed',!!(mask&k));msg.textContent=''}
+function check(v){let [s,a,t]=qs[n];if(v!==a){msg.textContent='Versucht es noch einmal. '+(n<3?'Lest die Wörter links und rechts von „'+a+'“.':n<6?qs[n][4]:t);return}
+let j=0;game.querySelector('section').innerHTML='<div class=sentence>'+s.replace('___',a).replace(/\|/g,()=>a&(1<<j++)?', ':' ')+'</div>';msg.className='yes';msg.innerHTML='<strong>Richtig! </strong>'+t+(n%3===2?'<h2>Ziffer gefunden → '+code[Math.floor(n/3)]+'</h2>':'');next.innerHTML='<button class=go onclick="n++;show()">'+(n===11?'Zum Zahlenschloss':n%3===2?'Weiter zur nächsten Station':'Nächstes Rätsel')+' →</button>';next.firstChild.focus()}
+function unlock(){if(pin.value!==code){msg.textContent='Das Tor klemmt noch. Vergleicht eure Eingabe mit den vier Ziffern oben.';return}bar.textContent='12 von 12 Rätseln gelöst';game.innerHTML='<h2>⛵ Geschafft! Ihr seid frei!</h2><p>Das Tor hebt sich und ihr segelt nach Hause.</p><strong>Letzte Frage für euer Team</strong><p>Warum steht in „Mila lacht und winkt“ kein Komma, in „Mila lacht, weil sie sich freut“ aber schon?</p><details><summary>Erklärung ansehen</summary>„und“ verbindet zwei Tätigkeiten. „weil“ leitet einen Nebensatz ein, den wir mit einem Komma abtrennen.</details><p><button class=go onclick="n=0;show()">Noch einmal spielen</button></p>'}
+show()
+</script></html>
